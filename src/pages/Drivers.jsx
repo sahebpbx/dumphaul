@@ -89,7 +89,7 @@ const Drivers = () => {
     loads,
     addDriver,
     updateDriver,
-    deleteDriver,
+    archiveDriver,
   } = useAppStore();
 
   const activeDrivers = useMemo(() => selectActiveDrivers({ drivers }), [drivers]);
@@ -107,16 +107,18 @@ const Drivers = () => {
   // Filtered drivers
   const filteredDrivers = useMemo(() => {
     return activeDrivers.filter(driver => {
+      const name = driver.name || '';
+      const licenseNumber = driver.licenseNumber || '';
       const matchesSearch = search === '' ||
-        driver.name.toLowerCase().includes(search.toLowerCase()) ||
-        driver.licenseNumber.toLowerCase().includes(search.toLowerCase()) ||
-        driver.phone.includes(search);
+        name.toLowerCase().includes(search.toLowerCase()) ||
+        licenseNumber.toLowerCase().includes(search.toLowerCase()) ||
+        (driver.phone || '').includes(search);
       const matchesStatus = statusFilter === 'all' || driver.status === statusFilter;
       return matchesSearch && matchesStatus;
     });
   }, [activeDrivers, search, statusFilter]);
 
-  // Expiry stats
+  // Expiry stats — count expiring/expired across active drivers
   const expiringItems = useMemo(() => getExpiringDriverItems(activeDrivers), [activeDrivers]);
   const expiredCount = expiringItems.filter(i => i.status === 'expired').length;
   const expiringCount = expiringItems.filter(i => i.status === 'expiring').length;
@@ -161,7 +163,7 @@ const Drivers = () => {
   const handleDelete = () => {
     if (!deletingDriver) return;
     try {
-      deleteDriver(deletingDriver.id);
+      archiveDriver(deletingDriver.id);
       toast.success('Archived', 'Driver archived');
     } catch (err) {
       toast.error('Error', err.message);

@@ -172,38 +172,41 @@ export function getExpiryCounts(trucks, trailers, drivers) {
 }
 
 /**
- * Get expiring items for a specific driver
+ * Get expiring items for a specific driver or array of drivers
  */
-export function getExpiringDriverItems(driver) {
-  if (!driver || driver.archived) return [];
-
+export function getExpiringDriverItems(driverOrDrivers) {
+  const drivers = Array.isArray(driverOrDrivers) ? driverOrDrivers : [driverOrDrivers];
   const items = [];
 
-  if (driver.licenseExpiry) {
-    const status = getExpiryStatus(driver.licenseExpiry);
-    if (status !== 'valid') {
-      items.push({
-        type: 'driver',
-        field: 'License',
-        expiryDate: driver.licenseExpiry,
-        status,
-        severity: status === 'expired' ? 'high' : 'medium',
-      });
-    }
-  }
+  drivers.forEach(driver => {
+    if (!driver || driver.archived) return;
 
-  if (driver.medicalExpiry) {
-    const status = getExpiryStatus(driver.medicalExpiry);
-    if (status !== 'valid') {
-      items.push({
-        type: 'driver',
-        field: 'Medical',
-        expiryDate: driver.medicalExpiry,
-        status,
-        severity: status === 'expired' ? 'high' : 'medium',
-      });
+    if (driver.licenseExpiry) {
+      const status = getExpiryStatus(driver.licenseExpiry);
+      if (status !== 'valid') {
+        items.push({
+          type: 'driver',
+          field: 'License',
+          expiryDate: driver.licenseExpiry,
+          status,
+          severity: status === 'expired' ? 'high' : 'medium',
+        });
+      }
     }
-  }
+
+    if (driver.medicalExpiry) {
+      const status = getExpiryStatus(driver.medicalExpiry);
+      if (status !== 'valid') {
+        items.push({
+          type: 'driver',
+          field: 'Medical',
+          expiryDate: driver.medicalExpiry,
+          status,
+          severity: status === 'expired' ? 'high' : 'medium',
+        });
+      }
+    }
+  });
 
   return items.sort((a, b) => {
     if (a.status === 'expired' && b.status !== 'expired') return -1;
