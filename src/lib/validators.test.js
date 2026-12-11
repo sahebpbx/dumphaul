@@ -217,51 +217,52 @@ describe('Validators', () => {
     const existingPayrollRuns = [{ id: '1' }];
 
     it('validateTruck', () => {
-      expect(validateTruck({ unitNo: '102', plate: 'NEW-123', vin: '1HGBH41JXMN109187', capacityTons: 25 }, existingTrucks)).toBeNull();
-      expect(validateTruck({ unitNo: '101', plate: 'NEW-123', vin: '1HGBH41JXMN109187', capacityTons: 25 }, existingTrucks)).not.toBeNull();
-      expect(validateTruck({ unitNo: '102', plate: 'ABC-123', vin: '1HGBH41JXMN109187', capacityTons: 25 }, existingTrucks)).not.toBeNull();
+      expect(validateTruck({ unitNo: '102', plate: 'NEW-123', vin: '1HGBH41JXMN109187', capacityTons: 25 }, existingTrucks)).toEqual({});
+      expect(validateTruck({ unitNo: '101', plate: 'NEW-123', vin: '1HGBH41JXMN109187', capacityTons: 25 }, existingTrucks)).not.toEqual({});
+      expect(validateTruck({ unitNo: '102', plate: 'ABC-123', vin: '1HGBH41JXMN109187', capacityTons: 25 }, existingTrucks)).not.toEqual({});
     });
 
     it('validateTrailer', () => {
-      expect(validateTrailer({ unitNo: '202', plate: 'NEW-456', capacityTons: 15 }, existingTrailers)).toBeNull();
-      expect(validateTrailer({ unitNo: '201', plate: 'NEW-456', capacityTons: 15 }, existingTrailers)).not.toBeNull();
+      expect(validateTrailer({ unitNo: '202', plate: 'NEW-456', capacityTons: 15 }, existingTrailers)).toEqual({});
+      expect(validateTrailer({ unitNo: '201', plate: 'NEW-456', capacityTons: 15 }, existingTrailers)).not.toEqual({});
     });
 
     it('validateClient', () => {
-      expect(validateClient({ name: 'New Client', email: 'new@test.com', phone: '5551234567' }, existingClients)).toBeNull();
-      expect(validateClient({ name: 'Acme' }, existingClients)).not.toBeNull();
-      expect(validateClient({ name: 'Test', email: 'invalid' }, existingClients)).not.toBeNull();
+      expect(validateClient({ name: 'New Client', email: 'new@test.com', phone: '5551234567' }, existingClients)).toEqual({});
+      expect(validateClient({ name: 'Acme' }, existingClients)).not.toEqual({});
+      expect(validateClient({ name: 'Test', email: 'invalid' }, existingClients)).not.toEqual({});
     });
 
     it('validateDriver', () => {
-      expect(validateDriver({ name: 'New Driver', licenseClass: 'DZ', licenseExpiry: '2027-01-01', medicalExpiry: '2027-01-01' }, existingDrivers)).toBeNull();
-      expect(validateDriver({ name: 'New Driver', licenseClass: 'INVALID' }, existingDrivers)).not.toBeNull();
+      expect(validateDriver({ name: 'New Driver', licenseClass: 'DZ', licenseExpiry: '2027-01-01', medicalExpiry: '2027-01-01' }, existingDrivers)).toEqual({});
+expect(validateDriver({ name: 'New Driver', licenseClass: 'DZ' }, existingDrivers)).toEqual({});
+      expect(validateDriver({ name: 'New Driver', licenseClass: 'INVALID' }, existingDrivers)).not.toEqual({});
     });
 
     it('validateVendor', () => {
-      expect(validateVendor({ name: 'New Vendor' }, existingVendors)).toBeNull();
-      expect(validateVendor({ name: 'Vendor Co' }, existingVendors)).not.toBeNull();
+      expect(validateVendor({ name: 'New Vendor' }, existingVendors)).toEqual({});
+      expect(validateVendor({ name: 'Vendor Co' }, existingVendors)).not.toEqual({});
     });
 
     it('validateLoad', () => {
-      expect(validateLoad({ clientId: '1', truckId: '1', driverId: '1', pickupDateTime: '2026-12-15', billingBasis: 'per_load', rate: 5000 }, existingLoads)).toBeNull();
-      expect(validateLoad({ clientId: '', truckId: '1', driverId: '1', pickupDateTime: '2026-12-15', billingBasis: 'per_load', rate: 5000 }, existingLoads)).not.toBeNull();
-      expect(validateLoad({ clientId: '1', truckId: '1', driverId: '1', pickupDateTime: '2026-12-15', billingBasis: 'per_load', rate: -100 }, existingLoads)).not.toBeNull();
+      expect(validateLoad({ clientId: '1', truckId: '1', driverId: '1', pickupDateTime: '2026-12-15', billingBasis: 'per_load', rate: 5000 }, existingLoads)).toEqual({});
+      expect(validateLoad({ clientId: '', truckId: '1', driverId: '1', pickupDateTime: '2026-12-15', billingBasis: 'per_load', rate: 5000 }, existingLoads)).not.toEqual({});
+      expect(validateLoad({ clientId: '1', truckId: '1', driverId: '1', pickupDateTime: '2026-12-15', billingBasis: 'per_load', rate: -100 }, existingLoads)).not.toEqual({});
     });
 
     it('validatePurchase', () => {
-      expect(validatePurchase({ vendorId: '1', date: '2026-12-10', amount: 10000, category: 'Fuel' }, existingPurchases)).toBeNull();
-      expect(validatePurchase({ vendorId: '', date: '2026-12-10', amount: 10000, category: 'Fuel' }, existingPurchases)).not.toBeNull();
+      expect(validatePurchase({ vendorId: '1', date: '2026-12-10', amount: 10000, category: 'Fuel' }, existingPurchases)).toEqual({});
+      expect(validatePurchase({ vendorId: '', date: '2026-12-10', amount: 10000, category: 'Fuel' }, existingPurchases)).not.toEqual({});
     });
 
     it('validateInvoice', () => {
-      expect(validateInvoice({ clientId: '1', date: '2026-12-10', dueDate: '2026-12-20', items: [{ amount: 10000 }] }, existingInvoices)).toBeNull();
-      expect(validateInvoice({ clientId: '', date: '2026-12-10', dueDate: '2026-12-20', items: [] }, existingInvoices)).not.toBeNull();
+      expect(validateInvoice({ clientId: '1', date: '2026-12-10', dueDate: '2026-12-20', items: [{ amount: 10000 }] }, existingInvoices)).toEqual({});
+      expect(validateInvoice({ clientId: '', date: '2026-12-10', dueDate: '2026-12-20', items: [] }, existingInvoices)).not.toEqual({});
     });
 
     it('validatePayrollRun', () => {
-      expect(validatePayrollRun({ dateRange: { start: '2026-12-01', end: '2026-12-07' }, lines: [{ driverId: '1', grossPay: 50000 }], status: 'Draft' }, existingPayrollRuns)).toBeNull();
-      expect(validatePayrollRun({ dateRange: { start: '', end: '' }, lines: [], status: 'Draft' }, existingPayrollRuns)).not.toBeNull();
+      expect(validatePayrollRun({ dateRange: { start: '2026-12-01', end: '2026-12-07' }, lines: [{ driverId: '1', grossPay: 50000 }], status: 'Draft' }, existingPayrollRuns)).toEqual({});
+      expect(validatePayrollRun({ dateRange: { start: '', end: '' }, lines: [], status: 'Draft' }, existingPayrollRuns)).not.toEqual({});
     });
   });
 });

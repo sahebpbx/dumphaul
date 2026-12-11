@@ -222,7 +222,7 @@ export function validateTruck(truck, existingTrucks = [], currentId = null) {
   const capacityError = validatePositiveNumber(truck.capacityTons, 'Capacity');
   if (capacityError) errors.capacityTons = capacityError;
 
-  return Object.keys(errors).length > 0 ? errors : null;
+  return errors;
 }
 
 export function validateTrailer(trailer, existingTrailers = [], currentId = null) {
@@ -237,7 +237,7 @@ export function validateTrailer(trailer, existingTrailers = [], currentId = null
   const capacityError = validatePositiveNumber(trailer.capacityTons, 'Capacity');
   if (capacityError) errors.capacityTons = capacityError;
 
-  return Object.keys(errors).length > 0 ? errors : null;
+  return errors;
 }
 
 export function validateClient(client, existingClients = [], currentId = null) {
@@ -252,7 +252,7 @@ export function validateClient(client, existingClients = [], currentId = null) {
   const uniqueError = validateUnique(client.name, existingClients.map(c => c.name), 'Name', currentId);
   if (uniqueError) errors.name = uniqueError;
 
-  return Object.keys(errors).length > 0 ? errors : null;
+  return errors;
 }
 
 export function validateDriver(driver, existingDrivers = [], currentId = null) {
@@ -264,13 +264,17 @@ export function validateDriver(driver, existingDrivers = [], currentId = null) {
   const licenseError = validateLicenseClass(driver.licenseClass);
   if (licenseError) errors.licenseClass = licenseError;
 
-  const licenseExpiryError = validateExpiryDate(driver.licenseExpiry, 'License expiry');
-  if (licenseExpiryError) errors.licenseExpiry = licenseExpiryError;
+  // Only validate expiry dates when they are provided (non-empty)
+  if (driver.licenseExpiry) {
+    const licenseExpiryError = validateExpiryDate(driver.licenseExpiry, 'License expiry');
+    if (licenseExpiryError) errors.licenseExpiry = licenseExpiryError;
+  }
+  if (driver.medicalExpiry) {
+    const medicalExpiryError = validateExpiryDate(driver.medicalExpiry, 'Medical expiry');
+    if (medicalExpiryError) errors.medicalExpiry = medicalExpiryError;
+  }
 
-  const medicalExpiryError = validateExpiryDate(driver.medicalExpiry, 'Medical expiry');
-  if (medicalExpiryError) errors.medicalExpiry = medicalExpiryError;
-
-  return Object.keys(errors).length > 0 ? errors : null;
+  return errors;
 }
 
 export function validateVendor(vendor, existingVendors = [], currentId = null) {
@@ -282,7 +286,7 @@ export function validateVendor(vendor, existingVendors = [], currentId = null) {
   const uniqueError = validateUnique(vendor.name, existingVendors.map(v => v.name), 'Name', currentId);
   if (uniqueError) errors.name = uniqueError;
 
-  return Object.keys(errors).length > 0 ? errors : null;
+  return errors;
 }
 
 export function validateLoad(load, existingLoads = [], currentId = null) {
@@ -303,7 +307,7 @@ export function validateLoad(load, existingLoads = [], currentId = null) {
   const rateError = validatePositiveNumber(load.rate, 'Rate');
   if (rateError) errors.rate = rateError;
 
-  return Object.keys(errors).length > 0 ? errors : null;
+  return errors;
 }
 
 export function validatePurchase(purchase, existingPurchases = [], currentId = null) {
@@ -321,7 +325,7 @@ export function validatePurchase(purchase, existingPurchases = [], currentId = n
   const categoryError = validateRequired(purchase.category, 'Category');
   if (categoryError) errors.category = categoryError;
 
-  return Object.keys(errors).length > 0 ? errors : null;
+  return errors;
 }
 
 export function validateInvoice(invoice, existingInvoices = [], currentId = null) {
@@ -340,7 +344,7 @@ export function validateInvoice(invoice, existingInvoices = [], currentId = null
     errors.items = 'At least one item is required';
   }
 
-  return Object.keys(errors).length > 0 ? errors : null;
+  return errors;
 }
 
 export function validatePayrollRun(run, existingPayrollRuns = [], currentId = null) {
@@ -359,6 +363,6 @@ export function validatePayrollRun(run, existingPayrollRuns = [], currentId = nu
   const statusError = validateRequired(run.status, 'Status');
   if (statusError) errors.status = statusError;
 
-  return Object.keys(errors).length > 0 ? errors : null;
+  return errors;
 }
 
